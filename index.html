@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGHS 306 스페인어 어휘</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Bebas+Neue&family=Playfair+Display:wght@400;700&display=swap');
+
+  :root {
+    --bg: #fdf9e8;
+    --surface: #fffef5;
+    --surface2: #f7f0c8;
+    --accent: #b5860d;
+    --accent2: #d4a017;
+    --accent3: #e8c44a;
+    --text: #2a2208;
+    --text-dim: #8a7840;
+    --border: #e0d098;
+    --green: #2e7d32;
+    --card-bg: #fffef5;
+    --gold: #7a5c00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 20px 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(90deg, rgba(181,134,13,0.1) 0%, transparent 60%);
+    border-bottom: 1px solid rgba(181,134,13,0.2);
+    padding-bottom: 16px;
+  }
+  .logo-badge {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 4vw, 28px);
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .header-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-left: auto;
+    letter-spacing: 1px;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 18px 24px 0;
+  }
+  .tab-btn {
+    padding: 8px 22px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    border-radius: 24px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+  .tab-btn:hover:not(.active) {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* ── PANELS ── */
+  .panel { display: none; padding: 24px; }
+  .panel.active { display: block; }
+
+  /* ── QUIZ PANEL ── */
+  .quiz-settings {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+  .settings-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .settings-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .mode-btn {
+    padding: 6px 16px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .mode-btn.active {
+    background: var(--surface2);
+    border-color: var(--gold);
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .mode-btn:hover:not(.active) {
+    border-color: var(--text-dim);
+    color: var(--text);
+  }
+  .divider { width: 1px; height: 24px; background: var(--border); }
+
+  /* ── CARD ── */
+  .card-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    min-height: 280px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+    position: relative;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+    user-select: none;
+  }
+  .card:hover { border-color: var(--accent); box-shadow: 0 4px 24px rgba(181,134,13,0.15); }
+
+  .card-number {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+  }
+  .card-hint {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 11px;
+    color: var(--text-dim);
+    opacity: .6;
+  }
+  .card-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    letter-spacing: 1px;
+    word-break: break-word;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .card-main.es-word {
+    color: var(--gold);
+  }
+  .card-answer {
+    font-size: clamp(20px, 4vw, 30px);
+    color: var(--green);
+    text-align: center;
+    font-weight: 700;
+    margin-top: 12px;
+    min-height: 40px;
+    transition: opacity .3s;
+  }
+  .card-answer.hidden { opacity: 0; pointer-events: none; }
+
+  /* progress bar */
+  .progress-bar-wrap {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto 16px;
+  }
+  .progress-bar-bg {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width .4s ease;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  /* ── CONTROLS ── */
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    padding: 10px 28px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .ctrl-btn.primary { background: var(--accent); color: #fff; }
+  .ctrl-btn.primary:hover { background: #a93226; }
+  .ctrl-btn.secondary { background: var(--surface2); color: var(--text); border: 1.5px solid var(--border); }
+  .ctrl-btn.secondary:hover { border-color: var(--accent); }
+  .ctrl-btn.ghost { background: transparent; color: var(--text-dim); border: 1.5px solid var(--border); padding: 10px 18px; }
+  .ctrl-btn.ghost:hover { color: var(--text); border-color: var(--text-dim); }
+  .ctrl-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* timer */
+  .timer-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .timer-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 3px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+    position: relative;
+    transition: border-color .3s;
+  }
+  .timer-circle.running { border-color: var(--accent2); color: var(--accent2); }
+  .timer-circle.revealed { border-color: var(--green); color: var(--green); }
+
+  /* ── LIST PANEL ── */
+  .list-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .list-chip {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .list-chip.active {
+    background: var(--surface2);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .list-chip:hover:not(.active) { border-color: var(--text-dim); color: var(--text); }
+
+  .word-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .word-table thead { background: var(--surface2); }
+  .word-table th {
+    padding: 10px 16px;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  .word-table td {
+    padding: 10px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+  }
+  .word-table tbody tr:hover { background: rgba(181,134,13,0.07); }
+  .word-table tbody tr:last-child td { border-bottom: none; }
+  .word-es {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 15px;
+  }
+  .word-ko { color: var(--text); }
+  .word-num { color: var(--text-dim); font-size: 12px; }
+
+  /* ── EMPTY / DONE ── */
+  .done-msg {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-dim);
+  }
+  .done-msg .big { font-size: 48px; margin-bottom: 12px; }
+  .done-msg h2 { font-size: 22px; color: var(--text); margin-bottom: 8px; }
+  .done-msg p { font-size: 14px; }
+
+  @media (max-width: 600px) {
+    header { flex-wrap: wrap; }
+    .header-sub { display: none; }
+    .panel { padding: 16px; }
+    .settings-row { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">DGHS 306</div>
+  <h1>스페인어 어휘 암기</h1>
+  <div class="header-sub">Unidad 1 · 110단어</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('quiz')">🎯 암기 테스트</button>
+  <button class="tab-btn" onclick="switchTab('list')">📋 단어표</button>
+</div>
+
+<!-- ══════════════════════════════ QUIZ PANEL ══════════════════════════════ -->
+<div id="panel-quiz" class="panel active">
+  <div class="quiz-settings">
+    <div class="settings-row">
+      <span class="settings-label">출제 방향</span>
+      <button class="mode-btn active" id="dirBtn-sp" onclick="setDir('sp')">스페인어 → 뜻</button>
+      <button class="mode-btn" id="dirBtn-ko" onclick="setDir('ko')">뜻 → 스페인어</button>
+      <button class="mode-btn" id="dirBtn-mix" onclick="setDir('mix')">랜덤 혼합</button>
+      <div class="divider"></div>
+      <span class="settings-label">공개 지연</span>
+      <button class="mode-btn active" id="delayBtn-3" onclick="setDelay(3)">3초</button>
+      <button class="mode-btn" id="delayBtn-5" onclick="setDelay(5)">5초</button>
+      <button class="mode-btn" id="delayBtn-0" onclick="setDelay(0)">수동</button>
+      <div class="divider"></div>
+      <button class="mode-btn" id="shuffleToggle" onclick="toggleShuffle()" style="border-color: var(--accent); color: var(--accent);">🔀 셔플 ON</button>
+    </div>
+  </div>
+
+  <!-- progress -->
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <span id="prog-text">0 / 110</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- timer -->
+  <div class="timer-row">
+    <div class="timer-circle" id="timerCircle">—</div>
+  </div>
+
+  <!-- card -->
+  <div class="card-wrap">
+    <div class="card" id="mainCard" onclick="revealAnswer()">
+      <span class="card-number" id="cardNumber">#1</span>
+      <span class="card-hint" id="cardHint">클릭하면 정답 공개</span>
+      <div class="card-main" id="cardMain">—</div>
+      <div class="card-answer hidden" id="cardAnswer">—</div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <div class="controls">
+    <button class="ctrl-btn ghost" id="prevBtn" onclick="prevCard()">← 이전</button>
+    <button class="ctrl-btn secondary" onclick="revealAnswer()">정답 보기</button>
+    <button class="ctrl-btn primary" id="nextBtn" onclick="nextCard()">다음 →</button>
+    <button class="ctrl-btn ghost" onclick="restartQuiz()">↺ 처음부터</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ LIST PANEL ══════════════════════════════ -->
+<div id="panel-list" class="panel">
+  <div class="list-controls" id="listControls">
+    <button class="list-chip active" onclick="filterList('all')">전체 (110)</button>
+    <button class="list-chip" onclick="filterList('a')">A–C</button>
+    <button class="list-chip" onclick="filterList('d')">D–G</button>
+    <button class="list-chip" onclick="filterList('h')">H–N</button>
+    <button class="list-chip" onclick="filterList('o')">O–Z / 기타</button>
+  </div>
+  <div id="listContent"></div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+//  DATA — 110 words from Unidad 1
+// ════════════════════════════════════════════════
+const WORDS = [
+  ["¿cómo te va?","어떻게 지내?"],
+  ["¿cómo andas?","어떻게 지내?"],
+  ["correr","뛰다"],
+  ["abierto/a","열린, 벌어진, 펼쳐진"],
+  ["la costa","해안"],
+  ["el/la abuelo/a","할아버지/할머니"],
+  ["la crisis","위기"],
+  ["el aire","공기"],
+  ["el cuadro","그림, 액자"],
+  ["alegre","기쁜"],
+  ["la cuchara","숟가락"],
+  ["el apellido","성"],
+  ["el cuello","목"],
+  ["el arroz","쌀"],
+  ["despierto/a","잠에서 깨어난"],
+  ["el arte","예술, 미술"],
+  ["diciembre","12월"],
+  ["así así","그저 그렇다"],
+  ["el diente","이빨"],
+  ["el baño","화장실, 욕조"],
+  ["la dirección","주소, 방향"],
+  ["bien","잘"],
+  ["la distancia","거리"],
+  ["la blusa","블라우스"],
+  ["el/la doctor/a","의사, 박사"],
+  ["el bolso","가방"],
+  ["el gusto es mío","제가 오히려 기쁩니다"],
+  ["cansado/a","피곤한"],
+  ["encontrarse","만나다, ~에 있다"],
+  ["la capital","수도"],
+  ["el equipo","팀"],
+  ["el carro","카트, 자동차"],
+  ["la esquina","코너"],
+  ["el cerdo","돼지"],
+  ["el/la estudiante","학생"],
+  ["cerrado/a","닫힌"],
+  ["el examen","시험"],
+  ["la chaqueta","재킷"],
+  ["extranjero","외국의"],
+  ["la cita","약속"],
+  ["el/la extranjero/a","외국인"],
+  ["la ciudad autónoma","자치 도시"],
+  ["el familiar","친척"],
+  ["la ciudad histórica","역사적인 도시"],
+  ["famoso/a","유명한"],
+  ["el clima","기후"],
+  ["la fecha","날짜"],
+  ["el color","색"],
+  ["la fiesta","축제"],
+  ["como siempre","평소처럼"],
+  ["la gastronomía","식문화"],
+  ["la comunidad autónoma","자치 단체"],
+  ["el gato","고양이"],
+  ["contento/a","기쁜, 만족"],
+  ["la gente","사람들"],
+  ["el gimnasio","체육관"],
+  ["el nombre","이름"],
+  ["la gorra","캡 모자"],
+  ["el norte","북쪽"],
+  ["la gripe","독감"],
+  ["Nos vemos","안녕/잘가요"],
+  ["la guerra","전쟁"],
+  ["la obra","작품"],
+  ["la guía","가이드"],
+  ["ocupado/a","바쁜"],
+  ["el gusto","기쁨, 맛"],
+  ["el origen","기원"],
+  ["Hasta pronto","안녕"],
+  ["los padres","부모님"],
+  ["el/la hermano/a","형제, 자매"],
+  ["el regalo","선물"],
+  ["hermoso/a","아름다운"],
+  ["el reloj","시계"],
+  ["la historia","역사"],
+  ["resfriado/a","감기 걸린"],
+  ["la iglesia","성당"],
+  ["la ropa","옷"],
+  ["el/la invitado/a","손님"],
+  ["el ruido","소음"],
+  ["la isla","섬"],
+  ["la salud","건강"],
+  ["el juego","게임"],
+  ["el tenis","테니스"],
+  ["limpio/a","깨끗한"],
+  ["la tienda","가게"],
+  ["la lingüística","언어학"],
+  ["el/la tío/a","이모, 삼촌"],
+  ["el material","재료"],
+  ["todo/a","모든"],
+  ["mi","나의"],
+  ["el tomate","토마토"],
+  ["el momento","순간"],
+  ["tu","너의"],
+  ["mucho gusto","만나서 반갑습니다"],
+  ["el/la turista","관광객"],
+  ["el mundo","세계"],
+  ["últimamente","최근에"],
+  ["muy","매우"],
+  ["la ventana","창문"],
+  ["el nacimiento","출생"],
+  ["la verdad","사실"],
+  ["la nacionalidad","국적"],
+  ["la vergüenza","부끄러움"],
+  ["la naturaleza","자연"],
+  ["el viaje","여행"],
+  ["el/la niño/a","어린아이"],
+  ["el viento","바람"],
+  ["el xilófono","실로폰"],
+  ["visitar","방문하다"],
+  ["la voz","목소리"]
+];
+
+// ════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════
+let direction = 'sp';   // 'sp' | 'ko' | 'mix'
+let delay = 3;          // seconds (0 = manual)
+let shuffleOn = true;
+let order = [];         // index order
+let cursor = 0;
+let revealed = false;
+let timerID = null;
+let timerLeft = 0;
+let currentDir = 'sp';  // effective direction for current card
+let listFilter = 'all';
+
+// ════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════
+function buildOrder() {
+  order = WORDS.map((_,i) => i);
+  if (shuffleOn) {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  }
+}
+
+function restartQuiz() {
+  buildOrder();
+  cursor = 0;
+  showCard();
+}
+
+// ════════════════════════════════════════════════
+//  CARD LOGIC
+// ════════════════════════════════════════════════
+function showCard() {
+  clearTimer();
+  revealed = false;
+
+  const idx = order[cursor];
+  const [es, ko] = WORDS[idx];
+
+  // resolve direction
+  if (direction === 'mix') {
+    currentDir = Math.random() < 0.5 ? 'sp' : 'ko';
+  } else {
+    currentDir = direction;
+  }
+
+  const question = currentDir === 'sp' ? es : ko;
+  const answer   = currentDir === 'sp' ? ko : es;
+
+  document.getElementById('cardNumber').textContent = '#' + (cursor + 1);
+  document.getElementById('cardMain').textContent = question;
+  document.getElementById('cardMain').className = 'card-main' + (currentDir === 'sp' ? ' es-word' : '');
+  document.getElementById('cardAnswer').textContent = answer;
+  document.getElementById('cardAnswer').className = 'card-answer hidden';
+  document.getElementById('cardHint').textContent = delay === 0 ? '클릭하면 정답 공개' : `${delay}초 후 자동 공개`;
+
+  updateProgress();
+
+  // Check done
+  if (cursor >= order.length) {
+    showDone();
+    return;
+  }
+
+  // Timer
+  if (delay > 0) {
+    startTimer(delay);
+  } else {
+    setTimerDisplay('—', '');
+  }
+
+  document.getElementById('prevBtn').disabled = cursor === 0;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function revealAnswer() {
+  if (revealed) return;
+  revealed = true;
+  clearTimer();
+  document.getElementById('cardAnswer').className = 'card-answer';
+  setTimerDisplay('✓', 'revealed');
+}
+
+function nextCard() {
+  if (cursor < order.length - 1) {
+    cursor++;
+    showCard();
+  } else {
+    showDone();
+  }
+}
+
+function prevCard() {
+  if (cursor > 0) {
+    cursor--;
+    showCard();
+  }
+}
+
+function showDone() {
+  clearTimer();
+  document.getElementById('cardMain').textContent = '완료! 🎉';
+  document.getElementById('cardMain').className = 'card-main';
+  document.getElementById('cardAnswer').className = 'card-answer hidden';
+  document.getElementById('cardNumber').textContent = 'DONE';
+  document.getElementById('cardHint').textContent = '처음부터 버튼으로 다시 시작하세요';
+  setTimerDisplay('✓', 'revealed');
+  updateProgress(true);
+}
+
+// ════════════════════════════════════════════════
+//  TIMER
+// ════════════════════════════════════════════════
+function startTimer(secs) {
+  timerLeft = secs;
+  setTimerDisplay(timerLeft, 'running');
+  timerID = setInterval(() => {
+    timerLeft--;
+    if (timerLeft <= 0) {
+      clearTimer();
+      revealAnswer();
+    } else {
+      setTimerDisplay(timerLeft, 'running');
+    }
+  }, 1000);
+}
+
+function clearTimer() {
+  if (timerID) { clearInterval(timerID); timerID = null; }
+}
+
+function setTimerDisplay(val, cls) {
+  const el = document.getElementById('timerCircle');
+  el.textContent = val;
+  el.className = 'timer-circle' + (cls ? ' ' + cls : '');
+}
+
+// ════════════════════════════════════════════════
+//  SETTINGS
+// ════════════════════════════════════════════════
+function setDir(d) {
+  direction = d;
+  ['sp','ko','mix'].forEach(x => {
+    document.getElementById('dirBtn-' + x).className = 'mode-btn' + (x === d ? ' active' : '');
+  });
+  restartQuiz();
+}
+
+function setDelay(d) {
+  delay = d;
+  [0,3,5].forEach(x => {
+    document.getElementById('delayBtn-' + x).className = 'mode-btn' + (x === d ? ' active' : '');
+  });
+  showCard();
+}
+
+function toggleShuffle() {
+  shuffleOn = !shuffleOn;
+  const btn = document.getElementById('shuffleToggle');
+  btn.textContent = shuffleOn ? '🔀 셔플 ON' : '📋 순서대로';
+  btn.style.borderColor = shuffleOn ? 'var(--accent)' : 'var(--border)';
+  btn.style.color = shuffleOn ? 'var(--accent)' : 'var(--text-dim)';
+  restartQuiz();
+}
+
+// ════════════════════════════════════════════════
+//  PROGRESS
+// ════════════════════════════════════════════════
+function updateProgress(done) {
+  const total = order.length;
+  const current = done ? total : cursor + 1;
+  const pct = Math.round((current / total) * 100);
+  document.getElementById('prog-text').textContent = current + ' / ' + total;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+// ════════════════════════════════════════════════
+//  TABS
+// ════════════════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && tab === 'quiz') || (i === 1 && tab === 'list'));
+  });
+  document.getElementById('panel-quiz').className = 'panel' + (tab === 'quiz' ? ' active' : '');
+  document.getElementById('panel-list').className = 'panel' + (tab === 'list' ? ' active' : '');
+  if (tab === 'list') renderList();
+}
+
+// ════════════════════════════════════════════════
+//  LIST TAB
+// ════════════════════════════════════════════════
+function filterList(f) {
+  listFilter = f;
+  document.querySelectorAll('.list-chip').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  renderList();
+}
+
+function renderList() {
+  const ranges = {
+    'all': null,
+    'a':   (es) => /^[a-cA-C¿]/i.test(es),
+    'd':   (es) => /^[d-gD-G]/i.test(es),
+    'h':   (es) => /^[h-nH-N]/i.test(es),
+    'o':   (es) => /^[o-zO-Z]/i.test(es) || /^[0-9¡!N]/.test(es),
+  };
+
+  const fn = ranges[listFilter];
+  const filtered = fn ? WORDS.filter(([es]) => fn(es)) : WORDS;
+  const sorted = [...filtered].sort((a, b) => {
+    const clean = s => s.replace(/^(el|la|los|las|el\/la)\s/i,'').toLowerCase();
+    return clean(a[0]).localeCompare(clean(b[0]), 'es');
+  });
+
+  const content = document.getElementById('listContent');
+  const table = document.createElement('table');
+  table.className = 'word-table';
+  table.innerHTML = `<thead><tr>
+    <th style="width:40px">#</th>
+    <th>스페인어</th>
+    <th>뜻</th>
+  </tr></thead>`;
+  const tbody = document.createElement('tbody');
+  sorted.forEach(([es, ko], i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="word-num">${i+1}</td><td class="word-es">${es}</td><td class="word-ko">${ko}</td>`;
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  content.innerHTML = '';
+  content.appendChild(table);
+}
+
+// ════════════════════════════════════════════════
+//  KEYBOARD SHORTCUTS
+// ════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); revealAnswer(); }
+  if (e.code === 'ArrowRight') nextCard();
+  if (e.code === 'ArrowLeft')  prevCard();
+});
+
+// ════════════════════════════════════════════════
+//  START
+// ════════════════════════════════════════════════
+restartQuiz();
+</script>
+</body>
+</html>
